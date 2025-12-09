@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Registration Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="form.js" defer></script>
+</head>
+<body>
+  <!-- Glowing cursor dot -->
+  <div id="cursor-dot"></div>
+
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="title-block">
+        <h1>Student Registration Portal</h1>
+        <p>Fill in your details to join the next big tech wave 🚀</p>
+      </div>
+
+      <!-- Theme toggle -->
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+        <span class="sun">☀</span>
+        <span class="moon">🌙</span>
+      </button>
+    </header>
+
+    <main>
+      <form id="regForm" class="glass-card" action="submit.php" method="post">
+        <!-- PERSONAL DETAILS -->
+        <section class="form-section">
+          <h2>Personal Details</h2>
+          <div class="field-grid">
+            <label>
+              Full Name
+              <input type="text" name="fullname" placeholder="e.g., John" required>
+            </label>
+
+            <label>
+              USN
+              <input type="text" name="usn" placeholder="e.g., 1BI00CS000" required>
+            </label>
+
+            <label>
+              Email
+              <input type="email" name="email" placeholder="you@example.com" required>
+            </label>
+
+            <label>
+              Phone
+              <input type="text" name="phone" placeholder="9XXXXXXXXX" required>
+            </label>
+
+            <label>
+              Date of Birth
+              <input type="date" name="dob" required>
+            </label>
+
+            <div class="field-group">
+              <span class="field-label">Gender</span>
+              <div class="inline-options">
+                <label><input type="radio" name="gender" value="Male" required> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACADEMIC DETAILS -->
+        <section class="form-section">
+          <h2>Academic Details</h2>
+          <div class="field-grid">
+            <label>
+              Course
+              <select name="course" required>
+                <option value="">-- Select Course --</option>
+                <option value="B.E CSE">B.E Computer Science & Engineering</option>
+                <option value="B.E ISE">B.E Information Science & Engineering</option>
+                <option value="B.E AIML">B.E Artificial Intelligence & Machine Learning</option>
+                <option value="B.E AI & DS">B.E Artificial Intelligence & Data Science</option>
+                <option value="B.E ECE">B.E Electronics & Communication</option>
+                <option value="B.E EEE">B.E Electrical & Electronics</option>
+                <option value="B.E MECH">B.E Mechanical Engineering</option>
+                <option value="B.E CIVIL">B.E Civil Engineering</option>
+              </select>
+            </label>
+
+            <label>
+              Branch
+              <input type="text" name="branch" placeholder="e.g., Computer Science" required>
+            </label>
+
+            <label>
+              Current Semester
+              <select name="semester" required>
+                <option value="">-- Select Semester --</option>
+                <option value="1">1st Semester</option>
+                <option value="2">2nd Semester</option>
+                <option value="3">3rd Semester</option>
+                <option value="4">4th Semester</option>
+                <option value="5">5th Semester</option>
+                <option value="6">6th Semester</option>
+                <option value="7">7th Semester</option>
+                <option value="8">8th Semester</option>
+              </select>
+            </label>
+
+            <div class="field-group">
+              <span class="field-label">Study Mode</span>
+              <div class="inline-options">
+                <label><input type="radio" name="mode" value="Hosteller" required> Hosteller</label>
+                <label><input type="radio" name="mode" value="Day Scholar"> Day Scholar</label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKILLS & PREFERENCES -->
+        <section class="form-section">
+          <h2>Skills & Preferences</h2>
+          <div class="field-grid">
+            <div class="field-group">
+              <span class="field-label">Technical Skills</span>
+              <div class="chip-list">
+                <label><input type="checkbox" name="skills[]" value="C"> C</label>
+                <label><input type="checkbox" name="skills[]" value="C++"> C++</label>
+                <label><input type="checkbox" name="skills[]" value="Java"> Java</label>
+                <label><input type="checkbox" name="skills[]" value="Python"> Python</label>
+                <label><input type="checkbox" name="skills[]" value="Web Development"> Web Development</label>
+                <label><input type="checkbox" name="skills[]" value="DBMS"> DBMS</label>
+              </div>
+            </div>
+
+            <label>
+              Preferred Domain
+              <select name="domain">
+                <option value="">-- Choose Domain --</option>
+                <option value="Web Development">Web Development</option>
+                <option value="App Development">App Development</option>
+                <option value="AI / ML">AI / Machine Learning</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Cyber Security">Cyber Security</option>
+                <option value="Cloud & DevOps">Cloud & DevOps</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <!-- CONTACT & ADDRESS -->
+        <section class="form-section">
+          <h2>Contact & Address</h2>
+          <div class="field-grid">
+            <label class="full-width">
+              Address
+              <textarea name="address" rows="3" placeholder="Your full postal address"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <!-- CONSENT -->
+        <section class="form-section">
+          <h2>Confirmation</h2>
+          <label class="checkbox-row">
+            <input type="checkbox" name="agree" required>
+            <span>I confirm that the details entered above are true to the best of my knowledge.</span>
+          </label>
+        </section>
+
+        <!-- SUBMIT + RESET BUTTON -->
+        <div class="form-footer">
+
+          <!-- RESET BUTTON ADDED -->
+          <button type="reset" class="primary-btn" style="background:#6b7280;box-shadow:0 8px 20px rgba(0,0,0,0.3);">
+            <span>Reset</span>
+          </button>
+
+          <button type="submit" class="primary-btn">
+            <span>Submit Application</span>
+          </button>
+
+          <div id="msg" class="status-msg"></div>
+        </div>
+
+      </form>
+    </main>
+  </div>
+</body>
+</html>
